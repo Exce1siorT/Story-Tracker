@@ -1,0 +1,5 @@
+# berserk_publication_pdf_to_csv.py relies only on the Python standard library
+# (csv, datetime, re, zlib, collections, operator, pathlib), so there are no
+# third-party packages to pin here. This file exists because .gitignore states
+# virtual environments are recreated from requirements, and it gives that
+# recreation step something to install from once a dependency is added.
