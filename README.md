@@ -5,8 +5,8 @@ chapter and publication date.
 
 ## Setup
 
-The script uses only the Python standard library, so the environment needs no third
-party packages, but it is still kept in its own virtual environment:
+The PDF conversion script uses the Python standard library. The Streamlit dashboard
+uses the dependencies in `requirements.txt`. Set up the virtual environment:
 
 ```powershell
 python -m venv .venv
@@ -27,4 +27,20 @@ If activation is blocked by the execution policy, run
 
 The script writes the CSV, prints a reconciliation report, and exits non-zero if any
 check fails, so it can be used as a gate in automation.
+
+## Publication dashboard
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Open the local URL printed by Streamlit. The dashboard reads `Berserk Publication.csv`
+and visualises annual and monthly release counts, cumulative releases, intervals,
+the longest gaps and missing or out-of-order dates. Filter by year, search chapter
+records and download a filtered CSV.
+
+Each CSV row represents a publication record, including separately listed chapter
+parts. Release counts include only records with a known date. Intervals between
+known dates may contain releases with unknown dates. The data quality tab shows
+incomplete and out-of-order records across the full source file.
 
